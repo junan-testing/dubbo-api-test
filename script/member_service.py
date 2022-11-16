@@ -5,7 +5,7 @@ from script.base_server import BaseServer
 
 class MemberService(BaseServer):
     def __init__(self):
-        super().__init__()  # 表示调用父类的init方法,super()用于继承父类属性
+        super().__init__()  # 表示调用父类的init方法
         self.server_name = "MemberService"
 
     def find_by_telephone(self, tel):
