@@ -7,7 +7,7 @@
 # 根据日期修改预约设置数量
 from dubboclient import DubboClient
 
-dubbclt = DubboClient("211.103.136.244", 6502)
+dubbclt = DubboClient("YOUR_DUBBO_HOST", 6502)
 # class表示自定义包调用，自定义包名调用时 传入参数必须为字典形式
 data = {"orderDate": "2022-11-13 16:33:13", "number": 110, "class": "com.itheima.pojo.OrderSetting"}
 res = dubbclt.invoke("OrderSettingService", "editNumberByDate", data)

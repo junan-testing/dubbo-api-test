@@ -31,7 +31,7 @@ class MemberService(BaseServer):
 
 if __name__ == '__main__':
     ms = MemberService()
-    res = ms.find_by_telephone("13020210001")
+    res = ms.find_by_telephone("13000000000")
     print(res)
     print("===" * 50)
     months = "[2022.7]"

@@ -6,6 +6,6 @@
 """
 from dubboclient import DubboClient
 
-dubbclt = DubboClient("211.103.136.244", 6502)
-res = dubbclt.invoke("MemberService", "findByTelephone", "13020210001")
+dubbclt = DubboClient("YOUR_DUBBO_HOST", 6502)
+res = dubbclt.invoke("MemberService", "findByTelephone", "13000000000")
 print(res)
