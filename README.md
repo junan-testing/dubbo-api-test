@@ -1,31 +1,27 @@
 # dubbo-api-test
 
-基于 **Python + dubboclient** 的 Dubbo 接口自动化测试练习项目，记录直接调用 Dubbo 服务以及封装服务对象的过程。
+Dubbo 接口测试的练习记录：用 Python 的 dubboclient 直接调 Dubbo 服务，再把调用封装成服务对象。就两个示例脚本，不是框架。
 
-## 内容说明
+## 内容
 
 - `script/base_server.py`：基础服务类，创建 `DubboClient` 实例
-- `script/member_service.py`：`MemberService` 封装，包含按手机号查询会员、按月统计会员数量、新增会员等方法
-- `script/demo01.py`：直接调用 `MemberService.findByTelephone` 的示例
-- `script/demo02.py`：调用 `OrderSettingService.editNumberByDate` 修改预约数量的示例
-- `data/`：Dubbo 接口测试笔记 PDF、接口文档 PDF、接口用例 Excel
+- `script/member_service.py`：`MemberService` 封装，按手机号查会员、按月统计会员数、新增会员
+- `script/demo01.py`：直接调 `MemberService.findByTelephone` 的示例
+- `script/demo02.py`：调 `OrderSettingService.editNumberByDate` 改预约数量的示例
+- `data/`：学习资料，Dubbo 接口测试笔记 PDF、传智健康 Dubbo 接口文档 PDF、接口用例 Excel
 
-## 环境要求
+## 快速开始
 
-- Python 3.10 及以上
-- 依赖：`dubboclient`（按课程或项目环境安装）
+Python 3.10+，依赖只有 `dubboclient`。仓库没有 `requirements.txt`，按自己课程或项目环境装。
 
-## 运行示例
-
-1. 修改 `script/base_server.py`、`script/demo01.py`、`script/demo02.py` 中的 `YOUR_DUBBO_HOST` 为实际 Dubbo 服务地址
-2. 在项目根目录执行：
+先把 `script/base_server.py`、`script/demo01.py`、`script/demo02.py` 里的 `YOUR_DUBBO_HOST` 换成实际 Dubbo 服务地址，然后在仓库根目录执行：
 
 ```bash
 python script/demo01.py
 python script/demo02.py
 ```
 
-3. 在代码中调用封装好的服务：
+也可以在自己的代码里调封装好的服务：
 
 ```python
 from script.member_service import MemberService
@@ -34,16 +30,15 @@ ms = MemberService()
 print(ms.find_by_telephone("13000000000"))
 ```
 
-## 配置说明
+## 已知限制
 
-仓库中的 Dubbo 服务地址、示例手机号均为占位符，运行前请按实际环境修改；请勿提交真实的内网地址和账号信息。
+- 练习项目：没有断言、没有用例组织、没有报告，就是把调用跑通并封装了一层
+- 没有可用的 Dubbo 服务就跑不起来，仓库里的地址和手机号都是占位符；别把真实内网地址和账号提交进来
+- `data/` 里的 PDF 和 Excel 是课程配套资料，对应传智健康那个练习项目，换项目用不上
+- `dubboclient` 的安装来源和版本没在仓库里写明，环境不同可能要自己找
 
-## 开发规范
+## 许可证
 
-- **提交规范**：采用 Conventional Commits，格式 `<type>(<scope>): <描述>`
-- **分支管理**：`master` 为主分支；新功能使用 `feature/*`，修复使用 `fix/*`，文档使用 `docs/*`，通过 Pull Request 合并
-- **发布**：使用语义化版本标签 `vX.Y.Z`
+仓库暂未添加 LICENSE 文件。在补上之前，默认保留所有权利；`data/` 里的课程资料版权归原作者。
 
-## 仓库地址
-
-- Gitee: <https://gitee.com/lyh53/dubbo-api-test>
+Gitee 镜像：<https://gitee.com/lyh53/dubbo-api-test>
