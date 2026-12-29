@@ -41,4 +41,4 @@ print(ms.find_by_telephone("13000000000"))
 
 仓库暂未添加 LICENSE 文件。在补上之前，默认保留所有权利；`data/` 里的课程资料版权归原作者。
 
-Gitee 镜像：<https://gitee.com/lyh53/dubbo-api-test>
+Gitee 镜像：<https://gitee.com/junan-testing/dubbo-api-test>
